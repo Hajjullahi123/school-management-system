@@ -645,12 +645,9 @@ router.put('/:id', authenticate, authorize(['admin', 'sub_admin', 'principal', '
       updateData.mustChangePassword = true;
     }
 
-    // Update user
+    // Update user (school ownership already verified by findFirst above)
     await prisma.user.update({
-      where: {
-        id: parseInt(id),
-        schoolId: parseInt(req.schoolId)
-      },
+      where: { id: parseInt(id) },
       data: updateData
     });
 
@@ -678,10 +675,7 @@ router.put('/:id', authenticate, authorize(['admin', 'sub_admin', 'principal', '
       Object.keys(studentUpdate).forEach(key => studentUpdate[key] === undefined && delete studentUpdate[key]);
 
       await prisma.student.update({
-        where: {
-          userId: parseInt(id),
-          schoolId: parseInt(req.schoolId)
-        },
+        where: { userId: parseInt(id) },
         data: studentUpdate
       });
     }
@@ -693,10 +687,7 @@ router.put('/:id', authenticate, authorize(['admin', 'sub_admin', 'principal', '
 
       if (user.teacher) {
         await prisma.teacher.update({
-          where: {
-            userId: parseInt(id),
-            schoolId: parseInt(req.schoolId)
-          },
+          where: { userId: parseInt(id) },
           data: teacherUpdate
         });
       } else {
