@@ -645,6 +645,14 @@ router.put('/:id', authenticate, authorize(['admin', 'sub_admin', 'principal', '
       updateData.mustChangePassword = true;
     }
 
+    // Strip undefined and empty strings from updateData so we don't accidentally
+    // overwrite fields with blank values or trigger unique-constraint errors.
+    Object.keys(updateData).forEach(key => {
+      if (updateData[key] === undefined || updateData[key] === '') {
+        delete updateData[key];
+      }
+    });
+
     // Update user (school ownership already verified by findFirst above)
     await prisma.user.update({
       where: { id: parseInt(id) },
@@ -743,7 +751,11 @@ router.put('/:id', authenticate, authorize(['admin', 'sub_admin', 'principal', '
     });
   } catch (error) {
     console.error('Update user error:', error);
-    res.status(500).json({ error: 'Failed to update user' });
+    res.status(500).json({
+      error: 'Failed to update user',
+      detail: error?.message || String(error),
+      code: error?.code
+    });
   }
 });
 
