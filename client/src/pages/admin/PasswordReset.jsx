@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { api } from '../../api';
 import useSchoolSettings from '../../hooks/useSchoolSettings';
 
@@ -55,7 +55,7 @@ const PasswordReset = () => {
   const [bulkSearch, setBulkSearch]     = useState('');
   const [showBulkConfirm, setShowBulkConfirm] = useState(false);
 
-  const printRef = useRef(null);
+
   const { settings: schoolSettings } = useSchoolSettings();
 
   /* ── fetch users ── */
@@ -319,7 +319,7 @@ const PasswordReset = () => {
               </div>
 
               {/* Role selector */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-5">
+              <div className="grid grid-cols-2 gap-2 mb-5">
                 {[
                   { value: 'teacher',    label: 'Teachers Only' },
                   { value: 'accountant', label: 'Accountants Only' },
@@ -432,7 +432,7 @@ const PasswordReset = () => {
                 </div>
 
                 {/* Results table */}
-                <div ref={printRef} className="border border-gray-200 rounded-xl overflow-hidden">
+                <div className="border border-gray-200 rounded-xl overflow-hidden">
                   {/* Print-only header */}
                   <div className="hidden print:block p-6 border-b text-center">
                     <h2 className="text-xl font-bold">{schoolSettings?.schoolName || 'School'} – Staff Credentials</h2>
@@ -624,7 +624,7 @@ const PasswordReset = () => {
 
       {/* ── Credentials Display Modal ── */}
       {showCredentialsModal && resetCredentials && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div className="fixed inset-0 bg-black/50 flex items-start justify-center z-50 p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full my-8 print:shadow-none print:max-w-full">
             <div className="p-5 border-b flex justify-between items-center print:hidden">
               <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">

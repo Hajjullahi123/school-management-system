@@ -695,7 +695,7 @@ const UserManagement = () => {
                   </div>
                 </div>
 
-                <div className={`overflow-hidden transition-all duration-300 ${isExpanded ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                <div className={`transition-all duration-300 ${isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 overflow-hidden max-h-0'}`} style={isExpanded ? {} : { maxHeight: 0, overflow: 'hidden' }}>
                   <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100">
                       <thead className="bg-gray-50/50">
